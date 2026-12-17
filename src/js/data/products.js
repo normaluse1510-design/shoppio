@@ -38,7 +38,8 @@ const products = [
         isNew: false,
         isSale: true,
         seller: "Boat India Official",
-        deliveryDays: 3
+        deliveryDays: 3,
+        subCategory: "Headphones"
     },
     {
         id: 2,
