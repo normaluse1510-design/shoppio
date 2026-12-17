@@ -15,6 +15,7 @@ const products = [
         id: 1,
         name: "boAt Rockerz 450 Bluetooth Headphones",
         category: "electronics",
+        subCategory: "Headphones",
         price: 1299,
         originalPrice: 2990,
         image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
