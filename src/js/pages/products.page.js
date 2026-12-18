@@ -14,6 +14,7 @@ const ProductsPage = {
     /** @type {Object} Current filter state */
     filters: {
         category: 'all',
+        subCategory: 'all',
         minPrice: 0,
         maxPrice: 50000,
         minRating: 0,
@@ -39,6 +40,7 @@ const ProductsPage = {
     init() {
         this.loadUrlParams();
         this.setupFilters();
+        this.renderSubCategories();
         this.setupSort();
         this.setupPriceRange();
         this.setupViewToggle();
@@ -51,9 +53,13 @@ const ProductsPage = {
     loadUrlParams() {
         this.searchQuery = getUrlParam('search') || '';
         const category = getUrlParam('category');
+        const subCategory = getUrlParam('subcategory');
         
         if (category) {
             this.filters.category = category;
+        }
+        if (subCategory) {
+            this.filters.subCategory = subCategory;
         }
         
         // Update search input if present
@@ -133,6 +139,9 @@ const ProductsPage = {
         if (this.filters.category && this.filters.category !== 'all') {
             filtered = filtered.filter(p => p.category === this.filters.category);
         }
+        if (this.filters.subCategory && this.filters.subCategory !== 'all') {
+            filtered = filtered.filter(p => p.subCategory === this.filters.subCategory);
+        }
         
         if (this.filters.maxPrice) {
             filtered = filtered.filter(p => p.price <= this.filters.maxPrice);
@@ -166,10 +175,23 @@ const ProductsPage = {
             
             input.addEventListener('change', () => {
                 this.filters.category = input.value;
+                this.filters.subCategory = 'all';
                 this.currentPage = 1;
                 this.loadProducts();
                 setUrlParam('category', input.value === 'all' ? null : input.value);
+                setUrlParam('subcategory', null);
+                this.renderSubCategories();
             });
+        });
+
+        // Sub-category filters
+        document.addEventListener('change', (e) => {
+            if (e.target.name === 'subcategory') {
+                this.filters.subCategory = e.target.value;
+                this.currentPage = 1;
+                this.loadProducts();
+                setUrlParam('subcategory', e.target.value === 'all' ? null : e.target.value);
+            }
         });
         
         // Rating filters
@@ -216,6 +238,7 @@ const ProductsPage = {
     resetFilters() {
         this.filters = {
             category: 'all',
+            subCategory: 'all',
             minPrice: 0,
             maxPrice: 50000,
             minRating: 0,
@@ -248,7 +271,32 @@ const ProductsPage = {
         // Clear URL params
         window.history.pushState({}, '', 'products.html');
         
+        this.renderSubCategories();
         this.loadProducts();
+    },
+
+    renderSubCategories() {
+        const container = document.getElementById('subcategory-filter-container');
+        if (!container) return;
+        
+        if (this.filters.category === 'all') {
+            container.innerHTML = '';
+            return;
+        }
+        
+        const subCategories = ProductService.getSubCategories(this.filters.category);
+        if (subCategories.length === 0) {
+            container.innerHTML = '';
+            return;
+        }
+        
+        let html = '<h3>Sub-categories</h3><ul class="filter-list">';
+        html += `<li><label><input type="radio" name="subcategory" value="all" ${this.filters.subCategory === 'all' ? 'checked' : ''}> All</label></li>`;
+        subCategories.forEach(sub => {
+            html += `<li><label><input type="radio" name="subcategory" value="${sub}" ${this.filters.subCategory === sub ? 'checked' : ''}> ${sub.charAt(0).toUpperCase() + sub.slice(1)}</label></li>`;
+        });
+        html += '</ul>';
+        container.innerHTML = html;
     },
     
     /**
