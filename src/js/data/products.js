@@ -38,7 +38,8 @@ const products = [
         isNew: false,
         isSale: true,
         seller: "Boat India Official",
-        deliveryDays: 3
+        deliveryDays: 3,
+        subCategory: "headphones"
     },
     {
         id: 2,
@@ -65,7 +66,8 @@ const products = [
         isNew: true,
         isSale: true,
         seller: "Fire-Boltt Official",
-        deliveryDays: 2
+        deliveryDays: 2,
+        subCategory: "smartwatches"
     },
     {
         id: 3,
@@ -92,7 +94,8 @@ const products = [
         isNew: false,
         isSale: true,
         seller: "Safari Bags Official",
-        deliveryDays: 4
+        deliveryDays: 4,
+        subCategory: "backpacks"
     },
     {
         id: 4,
@@ -120,7 +123,8 @@ const products = [
         isNew: false,
         isSale: true,
         seller: "Nike India",
-        deliveryDays: 3
+        deliveryDays: 3,
+        subCategory: "shoes"
     },
     {
         id: 5,
@@ -147,7 +151,8 @@ const products = [
         isNew: false,
         isSale: true,
         seller: "Prestige Official",
-        deliveryDays: 4
+        deliveryDays: 4,
+        subCategory: "kitchen-appliances"
     },
     {
         id: 6,
@@ -175,7 +180,8 @@ const products = [
         isNew: true,
         isSale: false,
         seller: "Lakme Official",
-        deliveryDays: 2
+        deliveryDays: 2,
+        subCategory: "makeup"
     },
     {
         id: 7,
@@ -203,7 +209,8 @@ const products = [
         isNew: true,
         isSale: true,
         seller: "OnePlus India",
-        deliveryDays: 2
+        deliveryDays: 2,
+        subCategory: "headphones"
     },
     {
         id: 8,
@@ -232,7 +239,8 @@ const products = [
         isNew: false,
         isSale: true,
         seller: "Allen Solly Official",
-        deliveryDays: 3
+        deliveryDays: 3,
+        subCategory: "shirts"
     },
     {
         id: 9,
@@ -259,7 +267,8 @@ const products = [
         isNew: false,
         isSale: true,
         seller: "Stovekraft Official",
-        deliveryDays: 5
+        deliveryDays: 5,
+        subCategory: "kitchen-appliances"
     },
     {
         id: 10,
@@ -288,7 +297,8 @@ const products = [
         isNew: false,
         isSale: true,
         seller: "Puma India",
-        deliveryDays: 3
+        deliveryDays: 3,
+        subCategory: "track-pants"
     },
     {
         id: 11,
@@ -317,7 +327,8 @@ const products = [
         isNew: true,
         isSale: true,
         seller: "Realme Official",
-        deliveryDays: 2
+        deliveryDays: 2,
+        subCategory: "smartphones"
     },
     {
         id: 12,

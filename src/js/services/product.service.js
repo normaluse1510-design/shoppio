@@ -33,11 +33,20 @@ const ProductService = {
      * @param {string} category - Category ID
      * @returns {Array} Filtered products
      */
-    getByCategory(category) {
+    getByCategory(category, subCategory = null) {
         if (!category || category === 'all') {
             return this.getAll();
         }
-        return products.filter(p => p.category === category);
+        let filtered = products.filter(p => p.category === category);
+        if (subCategory && subCategory !== 'all') {
+            filtered = filtered.filter(p => p.subCategory === subCategory);
+        }
+        return filtered;
+    },
+
+    getSubCategories(category) {
+        const cat = CATEGORIES.find(c => c.id === category);
+        return cat ? cat.subCategories || [] : [];
     },
     
     /**
@@ -70,6 +79,10 @@ const ProductService = {
         // Category filter
         if (filters.category && filters.category !== 'all') {
             filtered = filtered.filter(p => p.category === filters.category);
+        }
+        // Sub-category filter
+        if (filters.subCategory && filters.subCategory !== 'all') {
+            filtered = filtered.filter(p => p.subCategory === filters.subCategory);
         }
         
         // Price range filter
