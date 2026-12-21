@@ -91,6 +91,19 @@ const CATEGORIES = [
 ];
 
 /**
+ * Sub-category Mapping
+ * @constant {Object}
+ */
+const SUB_CATEGORIES = {
+    electronics: ['smartphones', 'headphones', 'smartwatches'],
+    fashion: ['clothing', 'backpacks'],
+    home: ['appliances'],
+    sports: ['clothing', 'shoes'],
+    beauty: ['skincare'],
+    books: []
+};
+
+/**
  * Order Status Types
  * @constant {Object}
  */
