@@ -33,11 +33,25 @@ const ProductService = {
      * @param {string} category - Category ID
      * @returns {Array} Filtered products
      */
-    getByCategory(category) {
+    getByCategory(category, subCategory = null) {
         if (!category || category === 'all') {
             return this.getAll();
         }
-        return products.filter(p => p.category === category);
+        let filtered = products.filter(p => p.category === category);
+        if (subCategory) {
+            filtered = filtered.filter(p => p.subCategory === subCategory);
+        }
+        return filtered;
+    },
+
+    /**
+     * Get sub-categories for a category
+     * @param {string} category - Category ID
+     * @returns {Array} Sub-categories
+     */
+    getSubCategories(category) {
+        const cat = CATEGORIES.find(c => c.id === category);
+        return cat ? cat.subcategories || [] : [];
     },
     
     /**

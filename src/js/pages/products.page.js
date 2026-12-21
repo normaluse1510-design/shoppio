@@ -14,6 +14,7 @@ const ProductsPage = {
     /** @type {Object} Current filter state */
     filters: {
         category: 'all',
+        subCategory: null,
         minPrice: 0,
         maxPrice: 50000,
         minRating: 0,
@@ -51,9 +52,13 @@ const ProductsPage = {
     loadUrlParams() {
         this.searchQuery = getUrlParam('search') || '';
         const category = getUrlParam('category');
+        const subCategory = getUrlParam('subcategory');
         
         if (category) {
             this.filters.category = category;
+            if (subCategory) {
+                this.filters.subCategory = subCategory;
+            }
         }
         
         // Update search input if present
@@ -77,7 +82,21 @@ const ProductsPage = {
     loadProducts() {
         const container = document.getElementById('products-grid');
         const resultsCount = document.getElementById('results-count');
+        const subFilterContainer = document.getElementById('subcategory-filter');
         if (!container) return;
+        
+        // Render subcategory chips
+        if (subFilterContainer) {
+            if (this.filters.category !== 'all') {
+                const subs = ProductService.getSubCategories(this.filters.category);
+                subFilterContainer.innerHTML = `
+                    <div class="sub-chip ${!this.filters.subCategory ? 'active' : ''}" onclick="ProductsPage.setSubCategory(null)">All</div>
+                    ${subs.map(s => `<div class="sub-chip ${this.filters.subCategory === s ? 'active' : ''}" onclick="ProductsPage.setSubCategory('${s}')">${s}</div>`).join('')}
+                `;
+            } else {
+                subFilterContainer.innerHTML = '';
+            }
+        }
         
         // Get products based on search or filters
         let filteredProducts;
@@ -132,6 +151,9 @@ const ProductsPage = {
         
         if (this.filters.category && this.filters.category !== 'all') {
             filtered = filtered.filter(p => p.category === this.filters.category);
+            if (this.filters.subCategory) {
+                filtered = filtered.filter(p => p.subCategory === this.filters.subCategory);
+            }
         }
         
         if (this.filters.maxPrice) {
@@ -166,9 +188,11 @@ const ProductsPage = {
             
             input.addEventListener('change', () => {
                 this.filters.category = input.value;
+                this.filters.subCategory = null;
                 this.currentPage = 1;
                 this.loadProducts();
                 setUrlParam('category', input.value === 'all' ? null : input.value);
+                setUrlParam('subcategory', null);
             });
         });
         
@@ -216,6 +240,7 @@ const ProductsPage = {
     resetFilters() {
         this.filters = {
             category: 'all',
+            subCategory: null,
             minPrice: 0,
             maxPrice: 50000,
             minRating: 0,
