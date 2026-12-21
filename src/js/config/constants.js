@@ -82,12 +82,42 @@ const PROMO_CODES = {
  * @constant {Array}
  */
 const CATEGORIES = [
-    { id: 'electronics', name: 'Electronics', icon: 'fas fa-laptop' },
-    { id: 'fashion', name: 'Fashion', icon: 'fas fa-tshirt' },
-    { id: 'home', name: 'Home & Kitchen', icon: 'fas fa-home' },
-    { id: 'sports', name: 'Sports & Fitness', icon: 'fas fa-running' },
-    { id: 'beauty', name: 'Beauty & Health', icon: 'fas fa-spa' },
-    { id: 'books', name: 'Books', icon: 'fas fa-book' }
+    { 
+        id: 'electronics', 
+        name: 'Electronics', 
+        icon: 'fas fa-laptop', 
+        subcategories: ['Laptops', 'Phones', 'Headphones'] 
+    },
+    { 
+        id: 'fashion', 
+        name: 'Fashion', 
+        icon: 'fas fa-tshirt', 
+        subcategories: ['Men', 'Women', 'Accessories'] 
+    },
+    { 
+        id: 'home', 
+        name: 'Home & Kitchen', 
+        icon: 'fas fa-home', 
+        subcategories: ['Furniture', 'Appliances', 'Decor'] 
+    },
+    { 
+        id: 'sports', 
+        name: 'Sports & Fitness', 
+        icon: 'fas fa-running', 
+        subcategories: ['Fitness', 'Outdoor', 'Apparel'] 
+    },
+    { 
+        id: 'beauty', 
+        name: 'Beauty & Health', 
+        icon: 'fas fa-spa', 
+        subcategories: ['Skincare', 'Makeup', 'Wellness'] 
+    },
+    { 
+        id: 'books', 
+        name: 'Books', 
+        icon: 'fas fa-book', 
+        subcategories: ['Fiction', 'Non-fiction', 'Educational'] 
+    }
 ];
 
 /**
