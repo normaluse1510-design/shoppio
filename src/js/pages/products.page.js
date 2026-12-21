@@ -14,6 +14,7 @@ const ProductsPage = {
     /** @type {Object} Current filter state */
     filters: {
         category: 'all',
+        subCategory: null,
         minPrice: 0,
         maxPrice: 50000,
         minRating: 0,
@@ -51,9 +52,13 @@ const ProductsPage = {
     loadUrlParams() {
         this.searchQuery = getUrlParam('search') || '';
         const category = getUrlParam('category');
+        const subCategory = getUrlParam('subcategory');
         
         if (category) {
             this.filters.category = category;
+            if (subCategory) {
+                this.filters.subCategory = subCategory;
+            }
         }
         
         // Update search input if present
@@ -132,6 +137,9 @@ const ProductsPage = {
         
         if (this.filters.category && this.filters.category !== 'all') {
             filtered = filtered.filter(p => p.category === this.filters.category);
+            if (this.filters.subCategory) {
+                filtered = filtered.filter(p => p.subCategory === this.filters.subCategory);
+            }
         }
         
         if (this.filters.maxPrice) {
@@ -166,9 +174,42 @@ const ProductsPage = {
             
             input.addEventListener('change', () => {
                 this.filters.category = input.value;
+                this.filters.subCategory = null;
                 this.currentPage = 1;
                 this.loadProducts();
                 setUrlParam('category', input.value === 'all' ? null : input.value);
+                setUrlParam('subcategory', null);
+                this.renderSubCategoryFilter();
+            });
+        });
+
+        this.renderSubCategoryFilter();
+    },
+
+    renderSubCategoryFilter() {
+        const container = document.getElementById('subcategory-filter-container');
+        if (!container) return;
+
+        if (this.filters.category === 'all') {
+            container.innerHTML = '';
+            return;
+        }
+
+        const subs = ProductService.getSubCategories(this.filters.category);
+        let html = `<h3>Sub-categories</h3><ul class="filter-list">`;
+        html += `<li><label><input type="radio" name="subcategory" value="" ${!this.filters.subCategory ? 'checked' : ''}> All</label></li>`;
+        subs.forEach(sub => {
+            html += `<li><label><input type="radio" name="subcategory" value="${sub}" ${this.filters.subCategory === sub ? 'checked' : ''}> ${sub.charAt(0).toUpperCase() + sub.slice(1)}</label></li>`;
+        });
+        html += `</ul>`;
+        container.innerHTML = html;
+
+        container.querySelectorAll('input[name="subcategory"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                this.filters.subCategory = e.target.value || null;
+                this.currentPage = 1;
+                this.loadProducts();
+                setUrlParam('subcategory', this.filters.subCategory);
             });
         });
         
