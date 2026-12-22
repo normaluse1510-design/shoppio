@@ -14,6 +14,7 @@ const ProductsPage = {
     /** @type {Object} Current filter state */
     filters: {
         category: 'all',
+        subCategory: 'all',
         minPrice: 0,
         maxPrice: 50000,
         minRating: 0,
@@ -51,9 +52,13 @@ const ProductsPage = {
     loadUrlParams() {
         this.searchQuery = getUrlParam('search') || '';
         const category = getUrlParam('category');
+        const subCategory = getUrlParam('subcategory');
         
         if (category) {
             this.filters.category = category;
+        }
+        if (subCategory) {
+            this.filters.subCategory = subCategory;
         }
         
         // Update search input if present
@@ -67,7 +72,7 @@ const ProductsPage = {
             document.title = `Search: ${this.searchQuery} - Shoppio`;
         } else if (category && category !== 'all') {
             const catName = CATEGORIES.find(c => c.id === category)?.name || category;
-            document.title = `${catName} - Shoppio`;
+            document.title = `${catName}${subCategory ? ' > ' + subCategory : ''} - Shoppio`;
         }
     },
     
@@ -132,6 +137,10 @@ const ProductsPage = {
         
         if (this.filters.category && this.filters.category !== 'all') {
             filtered = filtered.filter(p => p.category === this.filters.category);
+        }
+        
+        if (this.filters.subCategory && this.filters.subCategory !== 'all') {
+            filtered = filtered.filter(p => p.subCategory === this.filters.subCategory);
         }
         
         if (this.filters.maxPrice) {
