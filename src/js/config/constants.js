@@ -82,12 +82,30 @@ const PROMO_CODES = {
  * @constant {Array}
  */
 const CATEGORIES = [
-    { id: 'electronics', name: 'Electronics', icon: 'fas fa-laptop' },
-    { id: 'fashion', name: 'Fashion', icon: 'fas fa-tshirt' },
-    { id: 'home', name: 'Home & Kitchen', icon: 'fas fa-home' },
-    { id: 'sports', name: 'Sports & Fitness', icon: 'fas fa-running' },
-    { id: 'beauty', name: 'Beauty & Health', icon: 'fas fa-spa' },
-    { id: 'books', name: 'Books', icon: 'fas fa-book' }
+    { 
+        id: 'electronics', name: 'Electronics', icon: 'fas fa-laptop', 
+        subCategories: ['Laptops', 'Phones', 'Headphones'] 
+    },
+    { 
+        id: 'fashion', name: 'Fashion', icon: 'fas fa-tshirt', 
+        subCategories: ['Men', 'Women', 'Accessories'] 
+    },
+    { 
+        id: 'home', name: 'Home & Kitchen', icon: 'fas fa-home', 
+        subCategories: ['Appliances', 'Decor', 'Furniture'] 
+    },
+    { 
+        id: 'sports', name: 'Sports & Fitness', icon: 'fas fa-running', 
+        subCategories: ['Running', 'Yoga', 'Gym'] 
+    },
+    { 
+        id: 'beauty', name: 'Beauty & Health', icon: 'fas fa-spa', 
+        subCategories: ['Skincare', 'Makeup', 'Haircare'] 
+    },
+    { 
+        id: 'books', name: 'Books', icon: 'fas fa-book', 
+        subCategories: ['Fiction', 'Non-Fiction', 'Educational'] 
+    }
 ];
 
 /**
