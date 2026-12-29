@@ -37,6 +37,7 @@ const products = [
         stock: 150,
         isNew: false,
         isSale: true,
+        subCategory: "Headphones",
         seller: "Boat India Official",
         deliveryDays: 3
     },
@@ -64,6 +65,7 @@ const products = [
         stock: 235,
         isNew: true,
         isSale: true,
+        subCategory: "Phones",
         seller: "Fire-Boltt Official",
         deliveryDays: 2
     },
