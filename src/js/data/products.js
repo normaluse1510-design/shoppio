@@ -10,7 +10,7 @@
  * Product catalog with Indian pricing
  * @constant {Array<Object>}
  */
-const products = [
+export const products = [
     {
         id: 1,
         name: "boAt Rockerz 450 Bluetooth Headphones",
@@ -38,7 +38,8 @@ const products = [
         isNew: false,
         isSale: true,
         seller: "Boat India Official",
-        deliveryDays: 3
+        deliveryDays: 3,
+        subCategory: "Headphones"
     },
     {
         id: 2,

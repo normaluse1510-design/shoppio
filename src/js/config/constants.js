@@ -82,12 +82,42 @@ const PROMO_CODES = {
  * @constant {Array}
  */
 const CATEGORIES = [
-    { id: 'electronics', name: 'Electronics', icon: 'fas fa-laptop' },
-    { id: 'fashion', name: 'Fashion', icon: 'fas fa-tshirt' },
-    { id: 'home', name: 'Home & Kitchen', icon: 'fas fa-home' },
-    { id: 'sports', name: 'Sports & Fitness', icon: 'fas fa-running' },
-    { id: 'beauty', name: 'Beauty & Health', icon: 'fas fa-spa' },
-    { id: 'books', name: 'Books', icon: 'fas fa-book' }
+    { 
+        id: 'electronics', 
+        name: 'Electronics', 
+        icon: 'fas fa-laptop', 
+        subCategories: ['Laptops', 'Phones', 'Headphones'] 
+    },
+    { 
+        id: 'fashion', 
+        name: 'Fashion', 
+        icon: 'fas fa-tshirt', 
+        subCategories: ['Men', 'Women', 'Accessories'] 
+    },
+    { 
+        id: 'home', 
+        name: 'Home & Kitchen', 
+        icon: 'fas fa-home', 
+        subCategories: ['Furniture', 'Decor', 'Kitchenware'] 
+    },
+    { 
+        id: 'sports', 
+        name: 'Sports & Fitness', 
+        icon: 'fas fa-running', 
+        subCategories: ['Fitness', 'Outdoor', 'Apparel'] 
+    },
+    { 
+        id: 'beauty', 
+        name: 'Beauty & Health', 
+        icon: 'fas fa-spa', 
+        subCategories: ['Skincare', 'Makeup', 'Wellness'] 
+    },
+    { 
+        id: 'books', 
+        name: 'Books', 
+        icon: 'fas fa-book', 
+        subCategories: ['Fiction', 'Non-Fiction', 'Educational'] 
+    }
 ];
 
 /**
@@ -129,6 +159,8 @@ const INDIAN_STATES = [
     'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal',
     'Delhi', 'Jammu and Kashmir', 'Ladakh'
 ];
+
+export { APP_CONFIG, STORAGE_KEYS, DEMO_USER, PROMO_CODES, CATEGORIES, ORDER_STATUS, PAYMENT_METHODS, INDIAN_STATES };
 
 // Export for module usage (if using modules)
 if (typeof module !== 'undefined' && module.exports) {
