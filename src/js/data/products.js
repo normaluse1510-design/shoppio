@@ -37,6 +37,7 @@ const products = [
         stock: 150,
         isNew: false,
         isSale: true,
+        subCategory: "Headphones",
         seller: "Boat India Official",
         deliveryDays: 3
     },
