@@ -14,6 +14,7 @@ const ProductsPage = {
     /** @type {Object} Current filter state */
     filters: {
         category: 'all',
+        subCategory: null,
         minPrice: 0,
         maxPrice: 50000,
         minRating: 0,
@@ -54,6 +55,7 @@ const ProductsPage = {
         
         if (category) {
             this.filters.category = category;
+            this.filters.subCategory = getUrlParam('subcategory');
         }
         
         // Update search input if present
@@ -166,11 +168,15 @@ const ProductsPage = {
             
             input.addEventListener('change', () => {
                 this.filters.category = input.value;
+                this.filters.subCategory = null;
                 this.currentPage = 1;
                 this.loadProducts();
                 setUrlParam('category', input.value === 'all' ? null : input.value);
+                setUrlParam('subcategory', null);
+                this.renderSubCategories();
             });
         });
+        this.renderSubCategories();
         
         // Rating filters
         document.querySelectorAll('input[name="rating"]').forEach(input => {
@@ -216,6 +222,7 @@ const ProductsPage = {
     resetFilters() {
         this.filters = {
             category: 'all',
+            subCategory: null,
             minPrice: 0,
             maxPrice: 50000,
             minRating: 0,
@@ -248,7 +255,40 @@ const ProductsPage = {
         // Clear URL params
         window.history.pushState({}, '', 'products.html');
         
+        this.renderSubCategories();
         this.loadProducts();
+    },
+
+    renderSubCategories() {
+        const container = document.getElementById('subcategory-filter-container');
+        if (!container) return;
+        
+        const category = CATEGORIES.find(c => c.id === this.filters.category);
+        if (!category || !category.subCategories) {
+            container.innerHTML = '';
+            return;
+        }
+
+        container.innerHTML = `
+            <div class="filter-section">
+                <h3>Sub-Category</h3>
+                <ul class="filter-list">
+                    <li><label><input type="radio" name="subcategory" value="" ${!this.filters.subCategory ? 'checked' : ''}> All</label></li>
+                    ${category.subCategories.map(sub => `
+                        <li><label><input type="radio" name="subcategory" value="${sub}" ${this.filters.subCategory === sub ? 'checked' : ''}> ${sub}</label></li>
+                    `).join('')}
+                </ul>
+            </div>
+        `;
+
+        container.querySelectorAll('input[name="subcategory"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                this.filters.subCategory = e.target.value || null;
+                this.currentPage = 1;
+                this.loadProducts();
+                setUrlParam('subcategory', this.filters.subCategory);
+            });
+        });
     },
     
     /**
